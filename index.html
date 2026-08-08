@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SAKHIERA | Handmade With Love</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #fff8fb;
+    color: #4b3044;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fff8fb;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ead8e4;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #4b3044;
+    margin-left: 20px;
+}
+
+.hero {
+    min-height: 80vh;
+    padding: 70px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(135deg,#fff3f8,#eee9ff,#fffaf3);
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.small {
+    color: #b76c91;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: clamp(55px,8vw,90px);
+    line-height: .9;
+    font-weight: 500;
+    margin: 20px 0;
+}
+
+h1 span {
+    font-style: italic;
+}
+
+.hero p {
+    color: #806d7c;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 25px;
+    margin-right: 8px;
+}
+
+.dark {
+    background: #4b3044;
+    color: white;
+}
+
+.light {
+    background: white;
+    color: #4b3044;
+    border: 1px solid #dcc7d5;
+}
+
+.hero-photo {
+    width: 390px;
+    height: 390px;
+    background: #f1dce8;
+    padding: 14px;
+    border-radius: 35px;
+}
+
+.hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 25px;
+}
+
+section {
+    padding: 75px 7%;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.title h2 {
+    font-size: 42px;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.products {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #eadde5;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(70,40,65,.07);
+}
+
+.card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 18px;
+}
+
+.card-info h3 {
+    font-size: 20px;
+}
+
+.card-info p {
+    color: #806d7c;
+    margin: 6px 0 12px;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.order {
+    float: right;
+    background: #4b3044;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 20px;
+}
+
+.price-section {
+    background: #f3ecf8;
+}
+
+.price-box {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 28px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px dashed #dac7d5;
+}
+
+.gallery {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.custom {
+    max-width: 1100px;
+    margin: auto;
+    background: #4b3044;
+    color: white;
+    padding: 45px;
+    border-radius: 30px;
+}
+
+.custom h2 {
+    font-size: 40px;
+    margin: 10px 0;
+}
+
+.custom p {
+    color: #eadce7;
+}
+
+.custom-btn {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 13px 22px;
+    border-radius: 30px;
+    background: #f4d5e3;
+    color: #4b3044;
+    text-decoration: none;
+}
+
+.about {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+}
+
+.about p {
+    color: #806d7c;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid #ead8e4;
+    color: #806d7c;
+}
+
+footer a {
+    color: #b76c91;
+}
+
+@media(max-width:800px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-photo {
+        width: 300px;
+        height: 300px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    nav a {
+        display: none;
+    }
+}
+
+@media(max-width:500px) {
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-photo {
+        width: 270px;
+        height: 270px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+SAKHIERA
+</div>
+
+<div>
+<a href="#shop">Shop</a>
+<a href="#prices">Prices</a>
+<a href="#gallery">Gallery</a>
+<a href="#about">About</a>
+</div>
+
+</nav>
+
+
+<section class="hero">
+
+<div class="hero-text">
+
+<div class="small">
+HANDMADE • PASTEL • MADE WITH LOVE
+</div>
+
+<h1>
+Little things,
+<span>made special.</span>
+</h1>
+
+<p>
+Cute handmade pipe-cleaner flowers, keychains,
+hair accessories, bouquets and thoughtful gift hampers.
+</p>
+
+<a href="#shop" class="btn dark">
+Shop Collection
+</a>
+
+<a
+href="https://wa.me/919321558774?text=Hi%20Sakhiera!%20I%20want%20to%20place%20an%20order."
+target="_blank"
+class="btn light">
+Order on WhatsApp
+</a>
+
+</div>
+
+<div class="hero-photo">
+
+<img src="images/hero.jpg" alt="Sakhiera">
+
+</div>
+
+</section>
+
+
+<section id="shop">
+
+<div class="title">
+
+<div class="small">
+THE COLLECTION
+</div>
+
+<h2>Shop Handmade</h2>
+
+</div>
+
+
+<div class="products">
+
+
+<div class="card">
+
+<img src="images/flower-clip.jpg">
+
+<div class="card-info">
+
+<h3>🌸 Flower Hair Clip</h3>
+
+<p>1 Pc</p>
+
+<span class="price">₹40</span>
+
+<button class="order"
+onclick="order('Flower Hair Clip - ₹40')">
+Order
+</button>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<img src="images/flower-clips.jpg">
+
+<div class="card-info">
+
+<h3>🌸 Flower Hair Clips</h3>
+
+<p>3 Pcs</p>
+
+<span class="price">₹100</span>
+
+<button class="order"
+onclick="order('3 Flower Hair Clips - ₹100')">
+Order
+</button>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<img src="images/bouquet.jpg">
+
+<div class="card-info">
+
+<h3>💐 Bouquet</h3>
+
+<p>Handmade bouquet</p>
+
+<span class="price">₹300</span>
+
+<button class="order"
+onclick="order('Bouquet - ₹300')">
+Order
+</button>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<img src="images/sunflower.jpg">
+
+<div class="card-info">
+
+<h3>🌻 Sunflower Double Layer</h3>
+
+<p>Handmade sunflower</p>
+
+<span class="price">₹180</span>
+
+<button class="order"
+onclick="order('Sunflower Double Layer - ₹180')">
+Order
+</button>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<img src="images/sunflower-keychain.jpg">
+
+<div class="card-info">
+
+<h3>🌻 Sunflower Keychain</h3>
+
+<p>Handmade keychain</p>
+
+<span class="price">₹100</span>
+
+<button class="order"
+onclick="order('Sunflower Keychain - ₹100')">
+Order
+</button>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<img src="images/evil-eye.jpg">
+
+<div class="card-info">
+
+<h3>🧿 Evil Eye Keychain</h3>
+
+<p>Handmade charm</p>
+
+<span class="price">₹70</span>
+
+<button class="order"
+onclick="order('Evil Eye Keychain - ₹70')">
+Order
+</button>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<img src="images/hamper.jpg">
+
+<div class="card-info">
+
+<h3>🎁 Gift Hamper</h3>
+
+<p>Perfect for gifting</p>
+
+<span class="price">₹650</span>
+
+<button class="order"
+onclick="order('Gift Hamper - ₹650')">
+Order
+</button>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<img src="images/hair-rubber.jpg">
+
+<div class="card-info">
+
+<h3>🎀 Hair Rubber</h3>
+
+<p>1 Pc</p>
+
+<span class="price">₹35</span>
+
+<button class="order"
+onclick="order('Hair Rubber - ₹35')">
+Order
+</button>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<img src="images/hair-rubber-3.jpg">
+
+<div class="card-info">
+
+<h3>🎀 Hair Rubber</h3>
+
+<p>3 Pcs</p>
+
+<span class="price">₹90</span>
+
+<button class="order"
+onclick="order('3 Hair Rubbers - ₹90')">
+Order
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<section class="price-section" id="prices">
+
+<div class="title">
+
+<div class="small">
+SAKHIERA
+</div>
+
+<h2>Price List</h2>
+
+</div>
+
+
+<div class="price-box">
+
+<div class="price-row">
+<span>🌸 Flower Hair Clip — 1 Pc</span>
+<strong>₹40</strong>
+</div>
+
+<div class="price-row">
+<span>🌸 Flower Hair Clip — 3 Pcs</span>
+<strong>₹100</strong>
+</div>
+
+<div class="price-row">
+<span>💐 Bouquet</span>
+<strong>₹300</strong>
+</div>
+
+<div class="price-row">
+<span>🌻 Sunflower Double Layer</span>
+<strong>₹180</strong>
+</div>
+
+<div class="price-row">
+<span>🌻 Sunflower Keychain</span>
+<strong>₹100</strong>
+</div>
+
+<div class="price-row">
+<span>🧿 Evil Eye Keychain</span>
+<strong>₹70</strong>
+</div>
+
+<div class="price-row">
+<span>🎁 Hamper</span>
+<strong>₹650</strong>
+</div>
+
+<div class="price-row">
+<span>🎀 Hair Rubber — 1 Pc</span>
+<strong>₹35</strong>
+</div>
+
+<div class="price-row">
+<span>🎀 Hair Rubber — 3 Pcs</span>
+<strong>₹90</strong>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="gallery">
+
+<div class="title">
+
+<div class="small">
+HANDMADE WITH LOVE
+</div>
+
+<h2>Gallery</h2>
+
+</div>
+
+
+<div class="gallery">
+
+<img src="images/gallery1.jpg">
+<img src="images/gallery2.jpg">
+<img src="images/gallery3.jpg">
+<img src="images/gallery4.jpg">
+<img src="images/gallery5.jpg">
+<img src="images/gallery6.jpg">
+<img src="images/gallery7.jpg">
+<img src="images/gallery8.jpg">
+<img src="images/gallery9.jpg">
+<img src="images/gallery10.jpg">
+<img src="images/gallery11.jpg">
+<img src="images/gallery12.jpg">
+
+</div>
+
+</section>
+
+
+<section>
+
+<div class="custom">
+
+<div class="small">
+CUSTOM ORDERS
+</div>
+
+<h2>
+Want something made just for you? ♡
+</h2>
+
+<p>
+Choose your colours, flowers, quantity or theme.
+Tell us your idea and we'll create something special.
+</p>
+
+<a
+href="https://wa.me/919321558774?text=Hi%20Sakhiera!%20I%20want%20a%20custom%20order."
+target="_blank"
+class="custom-btn">
+
+Request a Custom Order ✨
+
+</a>
+
+</div>
+
+</section>
+
+
+<section id="about">
+
+<div class="about">
+
+<div class="small">
+ABOUT SAKHIERA
+</div>
+
+<h2>
+Handmade, one little piece at a time.
+</h2>
+
+<p>
+Sakhiera creates cute handmade pipe-cleaner
+flowers, keychains, hair accessories, bouquets
+and gift hampers — made with love and attention
+to every tiny detail.
+</p>
+
+<br>
+
+<a
+href="https://instagram.com/sakhiera._"
+target="_blank"
+class="btn dark">
+
+Instagram @sakhiera._
+
+</a>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<p>© 2026 SAKHIERA ♡</p>
+
+<p>Handmade with love</p>
+
+<p>
+Instagram:
+<a href="https://instagram.com/sakhiera._">
+@sakhiera._
+</a>
+</p>
+
+</footer>
+
+
+<script>
+
+function order(product) {
+
+let message =
+"Hi Sakhiera! 🌸%0A%0A" +
+"I would like to order:%0A" +
+product +
+"%0A%0APlease share available colours and delivery details.";
+
+window.open(
+"https://wa.me/919321558774?text=" + message,
+"_blank"
+);
+
+}
+
+</script>
+
+</body>
+</html>
